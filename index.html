@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Max</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* BELANGRIJK: position fix */
+.background{
+    width:100%;
+    height:100vh;
+    background-image:url("appel.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:50px;
+
+    position:relative; /* FIX */
+}
+
+/* WATERVALL CANVAS */
+#waterfall{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+}
+
+/* LINKS */
+.left-text{
+    width:320px;
+    background-color:rgba(255,255,255,0.75);
+    padding:30px;
+    border-left:8px solid #4da6ff;
+    border-radius:20px;
+
+    position:relative;
+    z-index:2;
+}
+
+.left-text h1{
+    color:#0066cc;
+    margin-bottom:20px;
+    font-size:42px;
+}
+
+.left-text p{
+    color:#003366;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* MENU */
+.right-menu{
+    width:280px;
+    background-color:rgba(255,255,255,0.75);
+    padding:30px;
+    border-right:8px solid #3399ff;
+    border-radius:20px;
+
+    position:relative;
+    z-index:2;
+}
+
+.right-menu h2{
+    color:#0066cc;
+    margin-bottom:25px;
+    font-size:30px;
+}
+
+.right-menu a{
+    display:block;
+    text-decoration:none;
+    margin-bottom:15px;
+    padding:15px;
+    background-color:#66b3ff;
+    color:white;
+    font-weight:bold;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.right-menu a:hover{
+    background-color:#3399ff;
+}
+
+/* MIDDEN CONTENT */
+.center-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+
+    width:500px;
+    background-color:rgba(255,255,255,0.85);
+    padding:40px;
+    border-radius:20px;
+    border:3px solid #66b3ff;
+
+    color:#003366;
+
+    z-index:2; /* FIX */
+}
+
+/* BOTTOM */
+.bottom-info{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    background-color:rgba(255,255,255,0.75);
+    padding:15px 30px;
+    border-radius:15px;
+    color:#003366;
+    font-size:18px;
+    border:3px solid #66b3ff;
+
+    z-index:2; /* FIX */
+}
+
+.bold{
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+
+    <!-- WATERVALL -->
+    <canvas id="waterfall"></canvas>
+
+    <!-- LINKS -->
+    <div class="left-text">
+        <h1>Portfolio Max</h1>
+        <p>
+            Welkom op mijn portfolio website.
+            Hier vind je informatie over mij,
+            mijn opleiding, projecten,
+            werkervaring en contactgegevens.
+        </p>
+    </div>
+
+    <!-- MIDDEN CONTENT -->
+    <div class="center-content" id="content">
+        <h2>Welkom</h2>
+        <p>Klik op een knop in het menu om iets te bekijken.</p>
+    </div>
+
+    <!-- MENU -->
+    <div class="right-menu">
+        <h2>Menu</h2>
+
+        <a onclick="showPage('paspoort')">Paspoort</a>
+        <a onclick="showPage('cijferlijst')">Cijferlijst</a>
+        <a onclick="showPage('werkervaring')">Werkervaring</a>
+        <a onclick="showPage('projecten')">Projecten</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </div>
+
+    <!-- ONDER -->
+    <div class="bottom-info">
+        <span class="bold">Naam:</span> Max |
+        <span class="bold">Email:</span> voorbeeld@email.nl |
+        <span class="bold">Telefoon:</span> 06-12345678
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   MAGISTER CONTENT SWITCH
+========================= */
+
+function showPage(page){
+
+    let content = document.getElementById("content");
+
+    if(page === "paspoort"){
+        content.innerHTML = `
+            <h2>Paspoort</h2>
+            <p><b>Naam:</b> Max</p>
+            <p><b>Leeftijd:</b> 00 jaar</p>
+            <p><b>Opleiding:</b> Opleiding invullen</p>
+            <p><b>Woonplaats:</b> Plaatsnaam</p>
+            <p><b>Wat doe ik nu:</b> Beschrijving invullen</p>
+        `;
+    }
+
+    else if(page === "cijferlijst"){
+        content.innerHTML = `
+            <h2>Cijferlijst</h2>
+            <p>Hier komt je cijferlijst te staan.</p>
+        `;
+    }
+
+    else if(page === "werkervaring"){
+        content.innerHTML = `
+            <h2>Werkervaring</h2>
+            <p>Hier komt je werkervaring te staan.</p>
+        `;
+    }
+
+    else if(page === "projecten"){
+        content.innerHTML = `
+            <h2>Projecten</h2>
+            <p>Hier komen je projecten te staan.</p>
+        `;
+    }
+
+    else if(page === "contact"){
+        content.innerHTML = `
+            <h2>Contact</h2>
+            <p>Email: voorbeeld@email.nl</p>
+            <p>Telefoon: 06-12345678</p>
+        `;
+    }
+}
+
+/* =========================
+   REALISTISCHE WATERVALL
+========================= */
+
+const canvas = document.getElementById("waterfall");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let drops = [];
+
+function createDrop(){
+    return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        length: Math.random() * 20 + 10,
+        speed: Math.random() * 6 + 3,
+        opacity: Math.random() * 0.3 + 0.2
+    };
+}
+
+/* minder heavy → stabieler */
+for(let i = 0; i < 180; i++){
+    drops.push(createDrop());
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let i = 0; i < drops.length; i++){
+
+        let d = drops[i];
+
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x, d.y + d.length);
+
+        ctx.strokeStyle = `rgba(120,180,255,${d.opacity})`;
+        ctx.lineWidth = 1;
+
+        ctx.stroke();
+
+        d.y += d.speed;
+
+        if(d.y > canvas.height){
+            d.y = -20;
+            d.x = Math.random() * canvas.width;
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
